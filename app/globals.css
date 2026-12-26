@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --gc-bg: #f4f7f5;
+  --gc-surface: #ffffff;
+  --gc-text: #0f1f1a;
+}
+
+.dark {
+  color-scheme: dark;
+  --gc-bg: #09110f;
+  --gc-surface: #111c19;
+  --gc-text: #ecfdf5;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--gc-bg);
+  color: var(--gc-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.75rem;
+  z-index: 1;
+}
+
+@media print {
+  aside,
+  header[data-dashboard-topbar],
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
